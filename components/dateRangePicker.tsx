@@ -40,7 +40,7 @@ const DateRangePicker: React.FC<DateRangePickerProps> = ({ onDateChange }) => {
         moveRangeOnFirstSelection={false}
         months={2}
         ranges={state}
-        rangeColors={["#4d4d4d"]}
+        rangeColors={["#986D07"]}
         direction="horizontal"
         showDateDisplay={false}
       />

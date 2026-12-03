@@ -15,15 +15,15 @@ import {
 
 const Filter = () => {
   return (
-    <div className="container mx-auto max-w-[1320px] py-6">
-      <h2 className="text-[1.5rem] font-medium">Explore</h2>
+    <div className="page-shell py-6">
+      <h2 className="mb-5 text-3xl font-normal">Explore</h2>
       <div className="flex justify-center items-center">
         {/* Wrap the Carousel in a 'group' to track hover state */}
         <Carousel className="w-full max-w-full group relative">
           <CarouselContent className="-ml-1">
             {provinces.map((province) => (
-              <CarouselItem key={province.id} className="pl-1 basis-1/10">
-                <Card className="rounded-md shadow-none border-none">
+              <CarouselItem key={province.id} className="pl-1 basis-[180px] sm:basis-[216px]">
+                <Card className="rounded-xl bg-transparent shadow-none border-none">
                   <CardContent className="flex flex-col items-center justify-center p-4 cursor-pointer">
                     <div className="relative w-full aspect-square space-y-2">
                       <div>
@@ -32,7 +32,7 @@ const Filter = () => {
                           alt={province.title}
                           width={200}
                           height={150}
-                          className="rounded-sm shadow-md"
+                          className="aspect-square rounded-xl border border-border object-cover shadow-sm"
                         />
                       </div>
 
@@ -40,9 +40,9 @@ const Filter = () => {
                         <span className="text-sm font-semibold text-wrap text-left">
                           {province.title}
                         </span>
-                        <div className="flex">
+                        <div className="flex items-center text-primary">
                           <FaBed />
-                          <span className="ml-2 font-extralight text-xs">
+                          <span className="ml-2 font-normal text-sm">
                             {province.room_total}
                           </span>
                         </div>

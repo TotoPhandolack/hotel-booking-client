@@ -44,7 +44,7 @@ export default function ScrollProgress() {
   return (
     <>
       <div
-        className={`cursor-pointer fixed bottom-8 right-8 h-12 w-12 flex items-center justify-center bg-white rounded-full shadow-lg transition-all duration-200 ${
+        className={`cursor-pointer fixed bottom-8 right-8 h-12 w-12 flex items-center justify-center bg-card rounded-full shadow-lg transition-all duration-200 ${
           scrolling
             ? "opacity-100 visible translate-y-0"
             : "opacity-0 invisible translate-y-4"
@@ -57,7 +57,7 @@ export default function ScrollProgress() {
           <path
             ref={progressRef}
             d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"
-            className="stroke-gray-700 stroke-[4] fill-none"
+            className="stroke-primary stroke-[4] fill-none"
           />
         </svg>
       </div>

@@ -21,7 +21,7 @@ const CardDisplay = ({ layout }: { layout: string }) => {
         {room_data.map((room) => (
           <Link href={`/roomDetail/${room.id}`} key={room.id} target="_blank">
             <div
-              className={`bg-white p-4 rounded-md shadow-sm ${
+              className={`brand-panel p-3 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg ${
                 layout === "list" ? "flex items-center gap-4" : ""
               }`}
             >
@@ -34,16 +34,16 @@ const CardDisplay = ({ layout }: { layout: string }) => {
                 <Image
                   src={room.image}
                   alt={room.title}
-                  layout="fill"
-                  objectFit="cover"
-                  className="rounded-md"
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="rounded-xl object-cover"
                 />
                 <div className="absolute w-full flex items-center justify-between mt-3">
                   <div
                     className="relative"
                     onClick={(e) => e.stopPropagation()}
                   >
-                    <CiHeart className="mx-2 text-2xl p-1 bg-white rounded-full" />
+                    <CiHeart className="mx-2 text-2xl p-1 bg-card rounded-full" />
                   </div>
                 </div>
               </div>
@@ -57,13 +57,13 @@ const CardDisplay = ({ layout }: { layout: string }) => {
                 }`}
               >
                 <h3
-                  className={`text-sm font-semibold ${
+                  className={`text-lg font-normal ${
                     layout === "list" ? "text-xl" : ""
                   }`}
                 >
                   {room.title}
                 </h3>
-                <p className="text-xs text-gray-600">
+                <p className="text-sm text-muted-foreground">
                   {TurnCateText(room.description, 80)}
                 </p>
               </div>
@@ -74,10 +74,10 @@ const CardDisplay = ({ layout }: { layout: string }) => {
                   layout === "list" ? "text-2xl flex flex-col" : ""
                 }`}
               >
-                <span className="my-1.5 text-sm font-semibold">
+                <span className="my-1.5 text-base font-semibold text-primary">
                   ₭ {room.price}
                 </span>
-                <span className="text-xs font-semibold flex items-center text-yellow-500 gap-1">
+                <span className="text-xs font-semibold flex items-center text-primary gap-1">
                   4.5
                   <Image src={room.ratting} alt="" width={12} height={12} />
                 </span>

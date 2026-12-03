@@ -26,13 +26,13 @@ export default function StarRating({ totalStars = 5 }: StarRatingProps) {
               {starValue <= (hover || rating) ? (
                 <AiFillStar size={22} className="text-yellow-400" />
               ) : (
-                <AiOutlineStar size={22} className="text-gray-400" />
+                <AiOutlineStar size={22} className="text-muted-foreground" />
               )}
             </span>
           );
         })}
       </div>
-      <p className="text-sm font-semibold text-gray-700">
+      <p className="text-sm font-semibold text-foreground">
         {rating > 0 ? `( ${rating} / ${totalStars} )` : `( 0 / ${totalStars} )`}
       </p>
     </div>

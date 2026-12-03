@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import BrandLogo from "@/components/BrandLogo";
 import { useRouter } from "next/navigation";
 
 export default function Login() {
@@ -16,19 +17,20 @@ export default function Login() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-100">
-      <div className="w-full h-auto max-w-md p-6 bg-white rounded-2xl shadow-lg">
-        <h2 className="text-3xl font-bold text-black flex justify-center">
+    <div className="flex min-h-screen items-center justify-center bg-background">
+      <div className="brand-panel mx-5 w-full max-w-md p-6 sm:p-8">
+        <div className="mb-5 flex justify-center"><BrandLogo /></div>
+        <h2 className="text-3xl font-bold text-foreground flex justify-center">
           Account Login
         </h2>
-        <form onSubmit={handleSubmit} className="mt-6 space-y-10 p-10">
+        <form onSubmit={handleSubmit} className="mt-6 space-y-6 p-2">
           <div className="mb-4">
-            <label className="block text-black text-sm font-medium">
+            <label className="block text-foreground text-sm font-medium">
               Email
             </label>
             <input
               type="email"
-              className="w-full mt-1 p-2 border border-gray-300 rounded-full focus:outline-none focus:ring-gray-800 focus:border-gray-800"
+              className="w-full mt-1 p-2 border border-input rounded-full focus:outline-none focus:ring-primary focus:border-primary"
               placeholder="Enter your email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -36,12 +38,12 @@ export default function Login() {
             />
           </div>
           <div className="mb-4">
-            <label className="block text-black text-sm font-medium">
+            <label className="block text-foreground text-sm font-medium">
               Password
             </label>
             <input
               type="password"
-              className="w-full mt-1 p-2 border border-gray-300 rounded-full focus:outline-none focus:ring-gray-800 focus:border-gray-800"
+              className="w-full mt-1 p-2 border border-input rounded-full focus:outline-none focus:ring-primary focus:border-primary"
               placeholder="Enter your password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -50,7 +52,7 @@ export default function Login() {
           </div>
           <button
             type="submit"
-            className="w-full bg-gray-900 text-white p-2 rounded-full"
+            className="w-full bg-primary text-white px-5 py-3 rounded-full transition-colors hover:bg-primary/90"
           >
             Login
           </button>

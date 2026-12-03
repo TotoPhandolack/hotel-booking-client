@@ -16,12 +16,12 @@ const Guest = () => {
     <>
       <div
         onClick={toggleGuest}
-        className="w-1/4 px-6 py-3 rounded-r-full cursor-pointer hover:bg-gray-100 relative flex items-center before:content-[''] before:absolute before:left-0 before:top-1/2 before:h-3/4 before:w-[1px] before:bg-gray-200 before:-translate-y-1/2"
+        className="w-1/4 px-6 py-3 rounded-r-full cursor-pointer hover:bg-secondary relative flex items-center before:content-[''] before:absolute before:left-0 before:top-1/2 before:h-3/4 before:w-[1px] before:bg-secondary before:-translate-y-1/2"
       >
         <div className="flex-grow">
           <div className="flex items-center">
             <IoPeopleOutline className="text-xl mx-1" />
-            <p className="text-gray-700 font-bold">Guests</p>
+            <p className="text-foreground font-bold">Guests</p>
           </div>
 
           <input
@@ -30,24 +30,24 @@ const Guest = () => {
             value={totalGuest > 0 ? `Guests: ${totalGuest}` : `Add Guests`}
             readOnly
             className={`bg-transparent border-none focus:outline-none text-sm w-full mt-1.5 ${
-              totalGuest ? "text-black" : "text-gray-400"
+              totalGuest ? "text-foreground" : "text-muted-foreground"
             }`}
           />
         </div>
-        <span className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-black text-white text-xs p-3 rounded-full">
-          <Image src={assets.searchLight} alt="" className="w-5" />
+        <span className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-primary text-white text-xs p-3 rounded-full">
+          <Image src={assets.searchLight} alt="" className="h-auto w-5" />
         </span>
 
         {isGuest && (
           <div
             onClick={(e) => e.stopPropagation()}
-            className="absolute left-0 -bottom-[10.1rem] mt-7 w-[18rem] px-5 py-3 bg-white border border-gray-200 rounded-lg shadow-lg"
+            className="absolute left-0 -bottom-[10.1rem] mt-7 w-[18rem] px-5 py-3 bg-card border border-border rounded-lg shadow-lg"
           >
             <p className="text-sm font-semibold flex justify-start">
               How many people you stay with ?
             </p>
             <ul className="py-2">
-              <li className="px-4 py-2 hover:bg-gray-100 cursor-pointer font-semibold text-gray-700 border-b border-gray-200">
+              <li className="px-4 py-2 hover:bg-secondary cursor-pointer font-semibold text-foreground border-b border-border">
                 <div className="flex justify-between items-center">
                   <CiCirclePlus
                     className="text-2xl cursor-pointer"
@@ -62,7 +62,7 @@ const Guest = () => {
                   />
                 </div>
               </li>
-              <li className="px-4 py-2 hover:bg-gray-100 cursor-pointer font-semibold text-gray-700 border-b border-gray-200">
+              <li className="px-4 py-2 hover:bg-secondary cursor-pointer font-semibold text-foreground border-b border-border">
                 <div className="flex justify-between items-center">
                   <CiCirclePlus
                     className="text-2xl cursor-pointer"

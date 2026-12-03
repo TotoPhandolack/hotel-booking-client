@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { room_data } from "@/public/Assets/assets";
 import Image from "next/image";
+import BrandLogo from "@/components/BrandLogo";
 import Link from "next/link";
 import { FaRegUser } from "react-icons/fa";
 import { MdOutlinePayment } from "react-icons/md";
@@ -47,7 +48,7 @@ export default function BookingDetail() {
         <h2 className="text-2xl font-bold mb-4">Room not found</h2>
         <Link
           href="/"
-          className="bg-black text-white px-6 py-2 rounded-md hover:bg-gray-800"
+          className="bg-primary text-white px-6 py-2 rounded-md hover:bg-primary/90"
         >
           Return to Home
         </Link>
@@ -95,10 +96,11 @@ export default function BookingDetail() {
   const totalPrice = numberOfNights * room.price;
 
   return (
-    <div className="container mx-auto max-w-[1320px] py-10">
+    <div className="page-shell py-8">
+      <div className="mb-8 border-b border-border pb-4"><BrandLogo /></div>
       <div className="mb-8">
         <h1 className="text-3xl font-bold mb-2">Complete Your Booking</h1>
-        <p className="text-gray-600">
+        <p className="text-muted-foreground">
           Just a few more steps to confirm your stay at {room.title}
         </p>
       </div>
@@ -108,12 +110,12 @@ export default function BookingDetail() {
         <div className="flex items-center w-full max-w-3xl">
           <div
             className={`flex flex-col items-center ${
-              currentStep >= 1 ? "text-black" : "text-gray-400"
+              currentStep >= 1 ? "text-foreground" : "text-muted-foreground"
             }`}
           >
             <div
               className={`w-10 h-10 flex items-center justify-center rounded-full ${
-                currentStep >= 1 ? "bg-black text-white" : "bg-gray-200"
+                currentStep >= 1 ? "bg-primary text-white" : "bg-secondary"
               }`}
             >
               <FaRegUser className="text-xl" />
@@ -122,17 +124,17 @@ export default function BookingDetail() {
           </div>
           <div
             className={`flex-1 h-1 ${
-              currentStep >= 2 ? "bg-black" : "bg-gray-200"
+              currentStep >= 2 ? "bg-primary" : "bg-secondary"
             }`}
           ></div>
           <div
             className={`flex flex-col items-center ${
-              currentStep >= 2 ? "text-black" : "text-gray-400"
+              currentStep >= 2 ? "text-foreground" : "text-muted-foreground"
             }`}
           >
             <div
               className={`w-10 h-10 flex items-center justify-center rounded-full ${
-                currentStep >= 2 ? "bg-black text-white" : "bg-gray-200"
+                currentStep >= 2 ? "bg-primary text-white" : "bg-secondary"
               }`}
             >
               <MdOutlinePayment className="text-xl" />
@@ -147,13 +149,13 @@ export default function BookingDetail() {
           <form onSubmit={handleSubmit}>
             {/* Step 1: Guest Information */}
             {currentStep === 1 && (
-              <div className="bg-white p-6 rounded-lg shadow-md">
+              <div className="bg-card p-6 rounded-lg shadow-md">
                 <h2 className="text-xl font-semibold mb-4">
                   Guest Information
                 </h2>
 
                 <div className="mb-4">
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-foreground mb-1">
                     Full Name
                   </label>
                   <input
@@ -161,13 +163,13 @@ export default function BookingDetail() {
                     name="name"
                     value={formData.name}
                     onChange={handleInputChange}
-                    className="w-full p-2 border border-gray-300 rounded-md"
+                    className="w-full p-2 border border-input rounded-md"
                     required
                   />
                 </div>
 
                 <div className="mb-4">
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-foreground mb-1">
                     Email Address
                   </label>
                   <input
@@ -175,13 +177,13 @@ export default function BookingDetail() {
                     name="email"
                     value={formData.email}
                     onChange={handleInputChange}
-                    className="w-full p-2 border border-gray-300 rounded-md"
+                    className="w-full p-2 border border-input rounded-md"
                     required
                   />
                 </div>
 
                 <div className="mb-4">
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-foreground mb-1">
                     Phone Number
                   </label>
                   <input
@@ -189,7 +191,7 @@ export default function BookingDetail() {
                     name="phone"
                     value={formData.phone}
                     onChange={handleInputChange}
-                    className="w-full p-2 border border-gray-300 rounded-md"
+                    className="w-full p-2 border border-input rounded-md"
                     required
                   />
                 </div>
@@ -197,14 +199,14 @@ export default function BookingDetail() {
                 <div className="flex justify-between mt-6">
                   <Link
                     href={`/roomDetail/${bookingId}`}
-                    className="bg-white border-2 border-black text-black px-6 py-2 rounded-md hover:bg-gray-100"
+                    className="bg-card border-2 border-primary text-foreground px-6 py-2 rounded-md hover:bg-secondary"
                   >
                     Back
                   </Link>
                   <button
                     type="button"
                     onClick={handleNextStep}
-                    className="bg-black text-white px-6 py-2 rounded-md hover:bg-gray-800"
+                    className="bg-primary text-white px-6 py-2 rounded-md hover:bg-primary/90"
                   >
                     Continue
                   </button>
@@ -214,11 +216,11 @@ export default function BookingDetail() {
 
             {/* Step 2: Payment */}
             {currentStep === 2 && (
-              <div className="bg-white p-6 rounded-lg shadow-md">
+              <div className="bg-card p-6 rounded-lg shadow-md">
                 <h2 className="text-xl font-semibold mb-4">Payment Details</h2>
 
                 <div className="mb-4">
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-foreground mb-1">
                     Payment Method
                   </label>
                   <div className="flex space-x-4">
@@ -250,37 +252,37 @@ export default function BookingDetail() {
                 {formData.paymentMethod === "credit" && (
                   <>
                     <div className="mb-4">
-                      <label className="block text-sm font-medium text-gray-700 mb-1">
+                      <label className="block text-sm font-medium text-foreground mb-1">
                         Card Number
                       </label>
                       <input
                         type="text"
                         placeholder="1234 5678 9012 3456"
-                        className="w-full p-2 border border-gray-300 rounded-md"
+                        className="w-full p-2 border border-input rounded-md"
                         required
                       />
                     </div>
 
                     <div className="grid grid-cols-2 gap-4 mb-4">
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                        <label className="block text-sm font-medium text-foreground mb-1">
                           Expiration Date
                         </label>
                         <input
                           type="text"
                           placeholder="MM/YY"
-                          className="w-full p-2 border border-gray-300 rounded-md"
+                          className="w-full p-2 border border-input rounded-md"
                           required
                         />
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                        <label className="block text-sm font-medium text-foreground mb-1">
                           CVC
                         </label>
                         <input
                           type="text"
                           placeholder="123"
-                          className="w-full p-2 border border-gray-300 rounded-md"
+                          className="w-full p-2 border border-input rounded-md"
                           required
                         />
                       </div>
@@ -292,13 +294,13 @@ export default function BookingDetail() {
                   <button
                     type="button"
                     onClick={handlePrevStep}
-                    className="bg-white border-2 border-black text-black px-6 py-2 rounded-md hover:bg-gray-100"
+                    className="bg-card border-2 border-primary text-foreground px-6 py-2 rounded-md hover:bg-secondary"
                   >
                     Back
                   </button>
                   <button
                     type="submit"
-                    className="bg-black text-white px-6 py-2 rounded-md hover:bg-gray-800"
+                    className="bg-primary text-white px-6 py-2 rounded-md hover:bg-primary/90"
                   >
                     Confirm Booking
                   </button>
@@ -310,7 +312,7 @@ export default function BookingDetail() {
 
         {/* Booking Summary */}
         <div className="lg:col-span-1">
-          <div className="bg-white p-6 rounded-lg shadow-md sticky top-8">
+          <div className="bg-card p-6 rounded-lg shadow-md sticky top-8">
             <h2 className="text-xl font-semibold mb-4">Booking Summary</h2>
 
             <div className="flex items-start mb-4">
@@ -323,13 +325,13 @@ export default function BookingDetail() {
               />
               <div>
                 <h3 className="font-medium">{room.title}</h3>
-                <p className="text-sm text-gray-600 mt-1">
+                <p className="text-sm text-muted-foreground mt-1">
                   {room.description.substring(0, 60)}...
                 </p>
               </div>
             </div>
 
-            <div className="border-t border-gray-200 pt-4 mt-4">
+            <div className="border-t border-border pt-4 mt-4">
               <div className="flex justify-between mb-2">
                 <span>Check-in</span>
                 <span>{formatDate(formData.checkIn)}</span>
@@ -348,7 +350,7 @@ export default function BookingDetail() {
               </div>
             </div>
 
-            <div className="border-t border-gray-200 pt-4 mt-4">
+            <div className="border-t border-border pt-4 mt-4">
               <div className="flex justify-between mb-2">
                 <span>
                   ₭ {room.price} x {numberOfNights} nights
@@ -359,7 +361,7 @@ export default function BookingDetail() {
                 <span>Service fee</span>
                 <span>₭ {Math.round(totalPrice * 0.1)}</span>
               </div>
-              <div className="flex justify-between font-bold text-lg pt-2 border-t border-gray-200 mt-2">
+              <div className="flex justify-between font-bold text-lg pt-2 border-t border-border mt-2">
                 <span>Total</span>
                 <span>₭ {Math.round(totalPrice * 1.1)}</span>
               </div>

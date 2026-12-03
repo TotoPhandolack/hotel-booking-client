@@ -8,8 +8,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Hotel Booking",
-  description: "Modern website for modern human class",
+  title: "Khongkham Guest House | Luang Prabang",
+  description: "Discover your next stay with Khongkham Guest House in Luang Prabang, Laos.",
 };
 
 export default function RootLayout({

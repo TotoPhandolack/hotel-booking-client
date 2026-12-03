@@ -1,26 +1,16 @@
-"use client";
-import { FaFacebook } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
-import { FaInstagram } from "react-icons/fa";
+import BrandLogo from "@/components/BrandLogo";
 
-const Footer = () => {
-  const currentYear = new Date().getFullYear();
-
+export default function Footer() {
   return (
-    <div className="container mx-auto max-w-[1320px] py-5 border-t">
-      <div className="p-5 flex justify-between items-center">
-        <div>
-          <span>{currentYear} Hotel Booking. All Right Reserved</span>
-        </div>
-
-        <div className="flex space-x-2">
-          <FaFacebook className="text-2xl cursor-pointer" />
-          <FaXTwitter className="text-2xl cursor-pointer" />
-          <FaInstagram className="text-2xl cursor-pointer" />
+    <footer className="mt-10 border-t border-border bg-card">
+      <div className="page-shell flex flex-col items-center justify-between gap-6 py-8 text-center sm:flex-row sm:text-right">
+        <BrandLogo />
+        <div className="space-y-3">
+          <p className="brand-eyebrow">The warmth of Lao hospitality</p>
+          <p className="text-sm text-muted-foreground">Khongkham Guest House · Luang Prabang, Laos</p>
+          <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} Khongkham Guest House. All rights reserved.</p>
         </div>
       </div>
-    </div>
+    </footer>
   );
-};
-
-export default Footer;
+}

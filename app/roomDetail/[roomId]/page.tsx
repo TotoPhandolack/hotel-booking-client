@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { room_data } from "@/public/Assets/assets";
 import Image from "next/image";
+import BrandLogo from "@/components/BrandLogo";
 import { notFound, useParams, useRouter } from "next/navigation";
 import { TbSunset2 } from "react-icons/tb";
 import { IoWifiOutline } from "react-icons/io5";
@@ -59,7 +60,8 @@ export default function RoomDetail() {
 
   return (
     <>
-      <div className="container mx-auto max-w-[1320px] py-20">
+      <div className="page-shell py-8">
+        <div className="mb-8 border-b border-border pb-4"><BrandLogo /></div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
           <div className="row-span-2">
             <Image
@@ -90,7 +92,7 @@ export default function RoomDetail() {
             </div>
           </div>
           <div className="row-span-3">
-            <div className="info pb-5 border-b border-gray-300">
+            <div className="info pb-5 border-b border-input">
               <h2 className="my-5 text-4xl font-semibold">{room.title}</h2>
               <StarRating totalStars={5} />
               <p className="my-5">{room.description}</p>
@@ -132,9 +134,9 @@ export default function RoomDetail() {
                       <span className="text-sm font-light">night</span>
                     </p>
 
-                    <div className="mt-5 border rounded-lg border-black solid">
+                    <div className="mt-5 border rounded-lg border-primary solid">
                       <div className="grid grid-cols-2">
-                        <div className="border-r border-b p-4 border-black flex flex-col">
+                        <div className="border-r border-b p-4 border-primary flex flex-col">
                           <span className="text-sm font-semibold">
                             Check In
                           </span>
@@ -147,7 +149,7 @@ export default function RoomDetail() {
                             min={new Date().toISOString().split("T")[0]}
                           />
                         </div>
-                        <div className="border-b p-4 border-black flex flex-col">
+                        <div className="border-b p-4 border-primary flex flex-col">
                           <span className="text-sm font-semibold">
                             Check Out
                           </span>
@@ -164,14 +166,14 @@ export default function RoomDetail() {
                           />
                         </div>
                       </div>
-                      <div className="p-4 border-black">
+                      <div className="p-4 border-primary">
                         <div className="flex flex-col">
                           <span className="text-sm font-semibold">Guests</span>
                           <select
                             name="guests"
                             value={bookingData.guests}
                             onChange={handleInputChange}
-                            className="text-sm mt-1 outline-none bg-white"
+                            className="text-sm mt-1 outline-none bg-card"
                           >
                             {[1, 2, 3, 4].map((num) => (
                               <option key={num} value={num}>
@@ -184,7 +186,7 @@ export default function RoomDetail() {
                     </div>
 
                     {bookingData.checkIn && bookingData.checkOut && (
-                      <div className="mt-4 border-t border-gray-200 pt-4">
+                      <div className="mt-4 border-t border-border pt-4">
                         <div className="flex justify-between mb-2">
                           <span>
                             ₭ {formatPrice(room.price)} x{" "}
@@ -221,7 +223,7 @@ export default function RoomDetail() {
                             )}
                           </span>
                         </div>
-                        <div className="flex justify-between font-bold pt-2 border-t border-gray-200 mt-2">
+                        <div className="flex justify-between font-bold pt-2 border-t border-border mt-2">
                           <span>Total</span>
                           <span>
                             ₭{" "}
@@ -243,13 +245,13 @@ export default function RoomDetail() {
                   <div className="flex justify-center gap-4">
                     <Link
                       href="/"
-                      className="my-3 ml-5 bg-white border-2 border-solid border-black rounded-md px-4 py-3 text-black transition-all duration-300 hover:text-white hover:bg-gray-800 hover:border-gray-800"
+                      className="my-3 ml-5 bg-card border-2 border-solid border-primary rounded-md px-4 py-3 text-foreground transition-all duration-300 hover:text-white hover:bg-primary/90 hover:border-primary"
                     >
                       Back
                     </Link>
                     <button
                       onClick={handleBookNow}
-                      className="my-3 mr-5 bg-black border-2 border-solid border-black rounded-md px-4 py-3 text-white transition-all duration-300 hover:bg-gray-800 hover:border-gray-800"
+                      className="my-3 mr-5 bg-primary border-2 border-solid border-primary rounded-md px-4 py-3 text-white transition-all duration-300 hover:bg-primary/90 hover:border-primary"
                     >
                       Book now
                     </button>

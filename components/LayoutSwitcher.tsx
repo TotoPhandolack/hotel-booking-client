@@ -11,13 +11,13 @@ const LayoutSwitcher = ({
       {/* ปุ่ม Grid Layout */}
       <CgLayoutGridSmall
         onClick={() => setLayout("grid")}
-        className="text-4xl cursor-pointer hover:text-blue-500 transition-colors"
+        className="text-4xl cursor-pointer hover:text-primary transition-colors"
       />
 
       {/* ปุ่ม List Layout */}
       <CgLayoutList
         onClick={() => setLayout("list")}
-        className="text-4xl cursor-pointer hover:text-blue-500 transition-colors"
+        className="text-4xl cursor-pointer hover:text-primary transition-colors"
       />
     </div>
   );
