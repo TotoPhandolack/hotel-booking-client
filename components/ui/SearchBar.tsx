@@ -6,13 +6,13 @@ import CheckInOutDate from "./CheckIn-CheckOut";
 import Guest from "./Guest";
 import Location from "./Location";
 
-export default function SearchBar() {
+export default function SearchBar({ compact = false }: { compact?: boolean }) {
   return (
     <div className="flex justify-center text-left">
-      <div className="search-panel">
-        <Location />
-        <CheckInOutDate />
-        <Guest />
+      <div className={`search-panel ${compact ? "search-panel--compact" : ""}`}>
+        <Location compact={compact} />
+        <CheckInOutDate compact={compact} />
+        <Guest compact={compact} />
         <Button
           type="button"
           size="icon"

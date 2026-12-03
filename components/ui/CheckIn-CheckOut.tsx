@@ -12,15 +12,22 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 
-export default function CheckInOutDate() {
+export default function CheckInOutDate({
+  compact = false,
+}: {
+  compact?: boolean;
+}) {
   const [range, setRange] = useState<DateRange | undefined>();
   const [active, setActive] = useState<string | null>(null);
   return (
     <>
-      {[
-        { key: "from" as const, label: "Check in" },
-        { key: "to" as const, label: "Check out" },
-      ].map(({ key, label }) => (
+      {(compact
+        ? [{ key: "from" as const, label: "Stay" }]
+        : [
+            { key: "from" as const, label: "Check in" },
+            { key: "to" as const, label: "Check out" },
+          ]
+      ).map(({ key, label }) => (
         <Popover
           key={key}
           open={active === key}
@@ -32,15 +39,25 @@ export default function CheckInOutDate() {
               aria-label={`Choose ${label.toLowerCase()} dates`}
               className="search-field"
             >
-              <span className="flex items-center gap-2 font-semibold">
-                <CalendarDays className="h-4 w-4 text-primary" />
-                {label}
-              </span>
-              <span className="font-normal text-muted-foreground">
-                {range?.[key]
-                  ? format(range[key]!, "dd MMM yyyy")
-                  : "Add dates"}
-              </span>
+              {compact ? (
+                <span className="truncate">
+                  {range?.from
+                    ? `${format(range.from, "dd MMM")}${range.to ? ` – ${format(range.to, "dd MMM")}` : ""}`
+                    : "Anytime"}
+                </span>
+              ) : (
+                <>
+                  <span className="flex items-center gap-2 font-semibold">
+                    <CalendarDays className="h-4 w-4 text-primary" />
+                    {label}
+                  </span>
+                  <span className="font-normal text-muted-foreground">
+                    {range?.[key]
+                      ? format(range[key]!, "dd MMM yyyy")
+                      : "Add dates"}
+                  </span>
+                </>
+              )}
             </Button>
           </PopoverTrigger>
           <PopoverContent

@@ -24,7 +24,7 @@ const destinations = [
   { city: "Luang Prabang", country: "Laos" },
 ];
 
-export default function Location() {
+export default function Location({ compact = false }: { compact?: boolean }) {
   const [open, setOpen] = useState(false);
   const [location, setLocation] = useState("");
   return (
@@ -37,13 +37,22 @@ export default function Location() {
           aria-expanded={open}
           className="search-field"
         >
-          <span className="flex items-center gap-2 font-semibold">
-            <MapPin className="h-4 w-4 text-primary" />
-            Location
-          </span>
-          <span className="block w-full truncate font-normal text-muted-foreground">
-            {location || "Where are you going?"}
-          </span>
+          {compact ? (
+            <span className="flex min-w-0 items-center gap-2">
+              <MapPin className="h-4 w-4 shrink-0 text-primary" />
+              <span className="truncate">{location || "Anywhere"}</span>
+            </span>
+          ) : (
+            <>
+              <span className="flex items-center gap-2 font-semibold">
+                <MapPin className="h-4 w-4 text-primary" />
+                Location
+              </span>
+              <span className="block w-full truncate font-normal text-muted-foreground">
+                {location || "Where are you going?"}
+              </span>
+            </>
+          )}
         </Button>
       </PopoverTrigger>
       <PopoverContent

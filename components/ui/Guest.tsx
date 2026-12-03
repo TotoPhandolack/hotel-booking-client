@@ -9,7 +9,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 
-export default function Guest() {
+export default function Guest({ compact = false }: { compact?: boolean }) {
   const [adults, setAdults] = useState(0);
   const [children, setChildren] = useState(0);
   const total = adults + children;
@@ -21,13 +21,23 @@ export default function Guest() {
           aria-label="Choose guests"
           className="search-field"
         >
-          <span className="flex items-center gap-2 font-semibold">
-            <Users className="h-4 w-4 text-primary" />
-            Guests
-          </span>
-          <span className="font-normal text-muted-foreground">
-            {total ? `${total} guest${total === 1 ? "" : "s"}` : "Add guests"}
-          </span>
+          {compact ? (
+            <span className="truncate">
+              {total ? `${total} guest${total === 1 ? "" : "s"}` : "Add guests"}
+            </span>
+          ) : (
+            <>
+              <span className="flex items-center gap-2 font-semibold">
+                <Users className="h-4 w-4 text-primary" />
+                Guests
+              </span>
+              <span className="font-normal text-muted-foreground">
+                {total
+                  ? `${total} guest${total === 1 ? "" : "s"}`
+                  : "Add guests"}
+              </span>
+            </>
+          )}
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-[min(20rem,calc(100vw-2.5rem))]">
