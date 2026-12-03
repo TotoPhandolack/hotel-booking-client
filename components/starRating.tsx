@@ -1,40 +1,41 @@
+"use client";
+
 import { useState } from "react";
-import { AiFillStar, AiOutlineStar } from "react-icons/ai";
+import { Star } from "lucide-react";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
-type StarRatingProps = {
+export default function StarRating({
+  totalStars = 5,
+}: {
   totalStars?: number;
-};
-
-export default function StarRating({ totalStars = 5 }: StarRatingProps) {
-  const [rating, setRating] = useState<number>(0);
-  const [hover, setHover] = useState<number>(0);
-
+}) {
+  const [rating, setRating] = useState("");
   return (
-    <div className="mt-5 flex items-center space-x-2">
-      <div className="flex items-center space-x-1">
-        {[...Array(totalStars)].map((_, index) => {
-          const starValue = index + 1;
-
-          return (
-            <span
-              key={index}
-              className="cursor-pointer transition-all"
-              onMouseEnter={() => setHover(starValue)}
-              onMouseLeave={() => setHover(0)}
-              onClick={() => setRating(starValue)}
+    <div className="mt-5 flex items-center gap-2">
+      <ToggleGroup
+        type="single"
+        aria-label="Rate this room"
+        value={rating}
+        onValueChange={setRating}
+      >
+        {Array.from({ length: totalStars }, (_, index) => index + 1).map(
+          (value) => (
+            <ToggleGroupItem
+              key={value}
+              value={String(value)}
+              aria-label={`Rate ${value} out of ${totalStars}`}
+              className="h-8 w-8 p-1"
             >
-              {starValue <= (hover || rating) ? (
-                <AiFillStar size={22} className="text-yellow-400" />
-              ) : (
-                <AiOutlineStar size={22} className="text-muted-foreground" />
-              )}
-            </span>
-          );
-        })}
-      </div>
-      <p className="text-sm font-semibold text-foreground">
-        {rating > 0 ? `( ${rating} / ${totalStars} )` : `( 0 / ${totalStars} )`}
-      </p>
+              <Star
+                className={`h-5 w-5 ${value <= Number(rating) ? "fill-primary text-primary" : "text-muted-foreground"}`}
+              />
+            </ToggleGroupItem>
+          ),
+        )}
+      </ToggleGroup>
+      <span className="text-sm" aria-live="polite">
+        ({Number(rating)} / {totalStars})
+      </span>
     </div>
   );
 }

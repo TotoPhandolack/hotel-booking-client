@@ -31,42 +31,86 @@
     --chart-5: 37 35% 66%;
     --radius: 0.75rem;
   }
-  * { @apply border-border; }
-  body { @apply bg-background text-foreground; font-size: 16px; }
-  h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: -0.025em; }
-  ::selection { background: #f7e8b7; color: #493514; }
-  input, select, textarea { accent-color: hsl(var(--primary)); }
-  input::placeholder { color: hsl(var(--muted-foreground)); }
-  :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 4px; }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: 16px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+  }
+  ::selection {
+    background: #f7e8b7;
+    color: #493514;
+  }
+  input,
+  select,
+  textarea {
+    accent-color: hsl(var(--primary));
+  }
+  input::placeholder {
+    color: hsl(var(--muted-foreground));
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 4px;
+  }
 }
 
 @layer components {
-  .page-shell { @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-10; }
-  .brand-logo { position: relative; display: block; width: 180px; aspect-ratio: 1.7; overflow: hidden; }
-  .brand-logo img { position: absolute; top: -17%; width: 100%; height: auto; }
-  .brand-eyebrow { @apply text-xs font-semibold uppercase tracking-[0.24em] text-primary; }
-  .brand-panel { @apply rounded-2xl border border-border bg-card shadow-[0_8px_32px_rgba(77,55,18,0.06)]; }
-  .search-panel { @apply relative grid w-full max-w-[850px] grid-cols-2 rounded-2xl border border-border bg-card shadow-[0_8px_30px_rgba(77,55,18,0.08)] md:flex md:rounded-full; }
-  .search-panel > div:not(:empty) { @apply min-w-0 w-full rounded-xl px-3 py-4 md:flex-1 md:px-5; }
-  .search-panel > div:first-child { @apply md:flex-[1.35]; }
-  .search-panel > div:last-child { @apply pr-14 md:pr-16; }
-  .search-panel > div > div > svg { @apply text-primary; }
-  .search-panel > div > div > p { @apply text-sm font-semibold; }
-  .search-panel input { @apply text-sm; }
-  .search-panel > div > div.absolute:not(.transform) { z-index: 30; }
-  .search-panel .rdrCalendarWrapper { color: hsl(var(--foreground)); }
-  .search-panel .rdrMonth { width: min(26vw, 21rem); }
+  .page-shell {
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-10;
+  }
+  .brand-logo {
+    position: relative;
+    display: block;
+    width: 180px;
+    aspect-ratio: 1.7;
+    overflow: hidden;
+  }
+  .brand-logo img {
+    position: absolute;
+    top: -17%;
+    width: 100%;
+    height: auto;
+  }
+  .brand-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.24em] text-primary;
+  }
+  .brand-panel {
+    @apply rounded-2xl border border-border bg-card shadow-[0_8px_32px_rgba(77,55,18,0.06)];
+  }
+  .search-panel {
+    @apply relative grid w-full max-w-[850px] grid-cols-2 gap-1 rounded-2xl border border-border bg-card p-2 pr-14 shadow-[0_8px_30px_rgba(77,55,18,0.08)] md:flex md:rounded-full;
+  }
+  .search-panel .search-field {
+    @apply h-auto min-w-0 flex-col items-start justify-center gap-1 whitespace-normal rounded-xl px-3 py-3 text-left text-sm md:flex-1 md:rounded-full md:px-5;
+  }
+  .search-panel .search-field:first-child {
+    @apply md:flex-[1.35];
+  }
+  .search-panel .search-action {
+    @apply absolute right-2 top-1/2 h-10 w-10 -translate-y-1/2;
+  }
 }
 
 @media (max-width: 767px) {
-  .brand-logo { width: 150px; }
-  .search-panel > div:nth-child(2) { order: 2; }
-  .search-panel > div:nth-child(3) { order: 3; }
-  .search-panel > div:nth-child(4) { order: 4; }
-  .search-panel > div > div.absolute { max-width: calc(100vw - 3.5rem); }
-  .search-panel .rdrMonthsHorizontal { flex-direction: column; }
-  .search-panel .rdrMonth { width: min(78vw, 21rem); }
+  .brand-logo {
+    width: 150px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

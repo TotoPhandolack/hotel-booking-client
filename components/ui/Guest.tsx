@@ -1,88 +1,73 @@
 "use client";
-import useDropdowns from "@/components/useDropdown";
-import { assets } from "@/public/Assets/assets";
-import Image from "next/image";
-import React, { useState } from "react";
-import { IoPeopleOutline } from "react-icons/io5";
-import { CiCirclePlus, CiCircleMinus } from "react-icons/ci";
 
-const Guest = () => {
-  const { isGuest, toggleGuest } = useDropdowns();
-  const [adult, setAdult] = useState(0);
+import { useState } from "react";
+import { Minus, Plus, Users } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+
+export default function Guest() {
+  const [adults, setAdults] = useState(0);
   const [children, setChildren] = useState(0);
-  const totalGuest = adult + children;
-
+  const total = adults + children;
   return (
-    <>
-      <div
-        onClick={toggleGuest}
-        className="w-1/4 px-6 py-3 rounded-r-full cursor-pointer hover:bg-secondary relative flex items-center before:content-[''] before:absolute before:left-0 before:top-1/2 before:h-3/4 before:w-[1px] before:bg-secondary before:-translate-y-1/2"
-      >
-        <div className="flex-grow">
-          <div className="flex items-center">
-            <IoPeopleOutline className="text-xl mx-1" />
-            <p className="text-foreground font-bold">Guests</p>
-          </div>
-
-          <input
-            type="text"
-            placeholder="Add guests"
-            value={totalGuest > 0 ? `Guests: ${totalGuest}` : `Add Guests`}
-            readOnly
-            className={`bg-transparent border-none focus:outline-none text-sm w-full mt-1.5 ${
-              totalGuest ? "text-foreground" : "text-muted-foreground"
-            }`}
-          />
-        </div>
-        <span className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-primary text-white text-xs p-3 rounded-full">
-          <Image src={assets.searchLight} alt="" className="h-auto w-5" />
-        </span>
-
-        {isGuest && (
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button
+          variant="ghost"
+          aria-label="Choose guests"
+          className="search-field"
+        >
+          <span className="flex items-center gap-2 font-semibold">
+            <Users className="h-4 w-4 text-primary" />
+            Guests
+          </span>
+          <span className="font-normal text-muted-foreground">
+            {total ? `${total} guest${total === 1 ? "" : "s"}` : "Add guests"}
+          </span>
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent align="end" className="w-[min(20rem,calc(100vw-2.5rem))]">
+        <p className="mb-4 font-semibold">Who is joining you?</p>
+        {[
+          { label: "Adults", value: adults, set: setAdults },
+          { label: "Children", value: children, set: setChildren },
+        ].map(({ label, value, set }) => (
           <div
-            onClick={(e) => e.stopPropagation()}
-            className="absolute left-0 -bottom-[10.1rem] mt-7 w-[18rem] px-5 py-3 bg-card border border-border rounded-lg shadow-lg"
+            key={label}
+            className="flex items-center justify-between gap-4 border-t py-3"
           >
-            <p className="text-sm font-semibold flex justify-start">
-              How many people you stay with ?
-            </p>
-            <ul className="py-2">
-              <li className="px-4 py-2 hover:bg-secondary cursor-pointer font-semibold text-foreground border-b border-border">
-                <div className="flex justify-between items-center">
-                  <CiCirclePlus
-                    className="text-2xl cursor-pointer"
-                    onClick={() => setAdult(adult + 1)}
-                  />
-                  <p className="text-sm">
-                    Adult: <span>{adult}</span>
-                  </p>
-                  <CiCircleMinus
-                    className="text-2xl cursor-pointer"
-                    onClick={() => setAdult(Math.max(1, adult - 1))}
-                  />
-                </div>
-              </li>
-              <li className="px-4 py-2 hover:bg-secondary cursor-pointer font-semibold text-foreground border-b border-border">
-                <div className="flex justify-between items-center">
-                  <CiCirclePlus
-                    className="text-2xl cursor-pointer"
-                    onClick={() => setChildren(children + 1)}
-                  />
-                  <p className="text-sm">
-                    Children: <span>{children}</span>
-                  </p>
-                  <CiCircleMinus
-                    className="text-2xl cursor-pointer"
-                    onClick={() => setChildren(Math.max(0, children - 1))}
-                  />
-                </div>
-              </li>
-            </ul>
+            <span className="text-sm">{label}</span>
+            <div className="flex items-center gap-3">
+              <Button
+                variant="outline"
+                size="icon"
+                className="h-8 w-8 rounded-full"
+                aria-label={`Decrease ${label.toLowerCase()}`}
+                disabled={value === 0}
+                onClick={() => set((v) => Math.max(0, v - 1))}
+              >
+                <Minus />
+              </Button>
+              <span className="min-w-5 text-center text-sm" aria-live="polite">
+                {value}
+              </span>
+              <Button
+                variant="outline"
+                size="icon"
+                className="h-8 w-8 rounded-full"
+                aria-label={`Increase ${label.toLowerCase()}`}
+                onClick={() => set((v) => v + 1)}
+              >
+                <Plus />
+              </Button>
+            </div>
           </div>
-        )}
-      </div>
-    </>
+        ))}
+      </PopoverContent>
+    </Popover>
   );
-};
-
-export default Guest;
+}

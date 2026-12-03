@@ -1,69 +1,69 @@
 "use client";
 
-import React, { useState } from "react";
-import { CiCalendarDate, CiCalendar } from "react-icons/ci";
+import { useState } from "react";
+import { CalendarDays } from "lucide-react";
+import { format } from "date-fns";
+import type { DateRange } from "react-day-picker";
 import DateRangePicker from "@/components/dateRangePicker";
-import useDropdowns from "@/components/useDropdown";
+import { Button } from "@/components/ui/button";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 
-const CheckInOutDate = () => {
-  const { isCheckIn, toggleCheckIn } = useDropdowns();
-  //   ค่าของวันที่ที่เลือก DateRangePicker
-  const [checkInDate, setCheckInDate] = useState<string>("");
-  const [checkOutDate, setCheckOutDate] = useState<string>("");
-
-  const handleDateChange = (startDate: string, endDate: string) => {
-    setCheckInDate(startDate);
-    setCheckOutDate(endDate);
-  };
-
+export default function CheckInOutDate() {
+  const [range, setRange] = useState<DateRange | undefined>();
+  const [active, setActive] = useState<string | null>(null);
   return (
     <>
-      <div
-        className="w-1/4 px-6 py-3 cursor-pointer hover:bg-secondary relative group-h"
-        onClick={toggleCheckIn}
-      >
-        <div className="absolute left-0 top-1/2 h-3/4 border-l border-border transform -translate-y-1/2"></div>
-        <div className="flex items-center">
-          <CiCalendarDate className="text-xl mx-1" />
-          <p className="text-foreground font-bold">Check in</p>
-        </div>
-        <input
-          type="text"
-          value={checkInDate ? checkInDate : "Add dates"}
-          readOnly
-          className={`bg-transparent border-none cursor-pointer focus:outline-none text-sm w-full mt-1 ${
-            checkInDate ? "text-foreground" : "text-muted-foreground"
-          }`}
-        />
-      </div>
-
-      {isCheckIn && (
-        <div className="absolute left-0 top-full z-30 mt-3 bg-card border border-input rounded-lg shadow-md p-2">
-          <DateRangePicker onDateChange={handleDateChange} />
-        </div>
-      )}
-
-      {/* DROP DOWN - CHECKOUT */}
-      <div
-        className="w-1/4 px-6 py-3 cursor-pointer hover:bg-secondary relative group-h"
-        onClick={toggleCheckIn}
-      >
-        <div className="absolute left-0 top-1/2 h-3/4 border-l border-border transform -translate-y-1/2"></div>
-        <div className="flex items-center">
-          <CiCalendar className="text-xl mx-1" />
-          <p className="text-foreground font-bold">Check Out</p>
-        </div>
-        <input
-          type="text"
-          value={checkOutDate ? checkOutDate : "Add dates"}
-          readOnly
-          className={`bg-transparent border-none cursor-pointer focus:outline-none text-sm w-full mt-1 ${
-            checkOutDate ? "text-foreground" : "text-muted-foreground"
-          }`}
-        />
-      </div>
+      {[
+        { key: "from" as const, label: "Check in" },
+        { key: "to" as const, label: "Check out" },
+      ].map(({ key, label }) => (
+        <Popover
+          key={key}
+          open={active === key}
+          onOpenChange={(open) => setActive(open ? key : null)}
+        >
+          <PopoverTrigger asChild>
+            <Button
+              variant="ghost"
+              aria-label={`Choose ${label.toLowerCase()} dates`}
+              className="search-field"
+            >
+              <span className="flex items-center gap-2 font-semibold">
+                <CalendarDays className="h-4 w-4 text-primary" />
+                {label}
+              </span>
+              <span className="font-normal text-muted-foreground">
+                {range?.[key]
+                  ? format(range[key]!, "dd MMM yyyy")
+                  : "Add dates"}
+              </span>
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent
+            align="center"
+            className="w-auto max-w-[calc(100vw-2rem)] max-h-[min(32rem,var(--radix-popover-content-available-height))] overflow-y-auto p-1"
+          >
+            <span className="sr-only">Choose your stay dates</span>
+            <DateRangePicker value={range} onChange={setRange} />
+            <div className="flex justify-between border-t p-3">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setRange(undefined)}
+              >
+                Clear dates
+              </Button>
+              <Button size="sm" onClick={() => setActive(null)}>
+                Done
+              </Button>
+            </div>
+          </PopoverContent>
+        </Popover>
+      ))}
     </>
   );
-};
-
-export default CheckInOutDate;
+}

@@ -1,5 +1,18 @@
 "use client";
 
+import { Card } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from "@/components/ui/dialog";
+
 import React, { useState } from "react";
 import { room_data } from "@/public/Assets/assets";
 import Image from "next/image";
@@ -12,6 +25,13 @@ import StarRating from "@/components/starRating";
 import { MdOutlineDesk } from "react-icons/md";
 import Link from "next/link";
 import { PiBowlFood } from "react-icons/pi";
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectItem,
+} from "@/components/ui/select";
 import formatPrice from "@/components/format";
 
 export default function RoomDetail() {
@@ -19,6 +39,8 @@ export default function RoomDetail() {
   const { roomId } = useParams();
   const room = room_data.find((r) => r.id.toString() === roomId);
 
+  const bookButtonRef = React.useRef<HTMLButtonElement>(null);
+  const [error, setError] = useState<string | null>(null);
   const [bookingData, setBookingData] = useState({
     checkIn: "",
     checkOut: "",
@@ -26,18 +48,15 @@ export default function RoomDetail() {
   });
 
   const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) => {
     const { name, value } = e.target;
-    setBookingData({
-      ...bookingData,
-      [name]: value,
-    });
+    setBookingData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleBookNow = () => {
     if (!bookingData.checkIn || !bookingData.checkOut) {
-      alert("Please select check-in and check-out dates");
+      setError("Please select check-in and check-out dates");
       return;
     }
 
@@ -45,12 +64,12 @@ export default function RoomDetail() {
     const checkOut = new Date(bookingData.checkOut);
 
     if (checkOut <= checkIn) {
-      alert("Check-out date must be after check-in date");
+      setError("Check-out date must be after check-in date");
       return;
     }
 
     router.push(
-      `/bookingDetail/${roomId}?checkIn=${bookingData.checkIn}&checkOut=${bookingData.checkOut}&guests=${bookingData.guests}`
+      `/bookingDetail/${roomId}?checkIn=${bookingData.checkIn}&checkOut=${bookingData.checkOut}&guests=${bookingData.guests}`,
     );
   };
 
@@ -60,8 +79,31 @@ export default function RoomDetail() {
 
   return (
     <>
+      <Dialog
+        open={error !== null}
+        onOpenChange={(open) => {
+          if (!open) setError(null);
+        }}
+      >
+        <DialogContent
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            bookButtonRef.current?.focus();
+          }}
+        >
+          <DialogHeader>
+            <DialogTitle>Check your stay dates</DialogTitle>
+            <DialogDescription>{error}</DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button onClick={() => setError(null)}>Choose dates</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
       <div className="page-shell py-8">
-        <div className="mb-8 border-b border-border pb-4"><BrandLogo /></div>
+        <div className="mb-8 border-b border-border pb-4">
+          <BrandLogo />
+        </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
           <div className="row-span-2">
             <Image
@@ -84,8 +126,8 @@ export default function RoomDetail() {
                     index === 1
                       ? "rounded-l-lg"
                       : index === 4
-                      ? "rounded-r-lg"
-                      : ""
+                        ? "rounded-r-lg"
+                        : ""
                   }`}
                 />
               ))}
@@ -126,7 +168,7 @@ export default function RoomDetail() {
                 </div>
 
                 {/* Booking card */}
-                <div className="shadow-md w-full border rounded-lg">
+                <Card className="shadow-md w-full border rounded-lg">
                   <div className="m-5">
                     <p className="text-xl font-bold">
                       <span className="font-light">₭</span>{" "}
@@ -137,11 +179,15 @@ export default function RoomDetail() {
                     <div className="mt-5 border rounded-lg border-primary solid">
                       <div className="grid grid-cols-2">
                         <div className="border-r border-b p-4 border-primary flex flex-col">
-                          <span className="text-sm font-semibold">
+                          <Label
+                            htmlFor="room-checkIn"
+                            className="text-sm font-semibold"
+                          >
                             Check In
-                          </span>
-                          <input
+                          </Label>
+                          <Input
                             type="date"
+                            id="room-checkIn"
                             name="checkIn"
                             value={bookingData.checkIn}
                             onChange={handleInputChange}
@@ -150,11 +196,15 @@ export default function RoomDetail() {
                           />
                         </div>
                         <div className="border-b p-4 border-primary flex flex-col">
-                          <span className="text-sm font-semibold">
+                          <Label
+                            htmlFor="room-checkOut"
+                            className="text-sm font-semibold"
+                          >
                             Check Out
-                          </span>
-                          <input
+                          </Label>
+                          <Input
                             type="date"
+                            id="room-checkOut"
                             name="checkOut"
                             value={bookingData.checkOut}
                             onChange={handleInputChange}
@@ -168,19 +218,36 @@ export default function RoomDetail() {
                       </div>
                       <div className="p-4 border-primary">
                         <div className="flex flex-col">
-                          <span className="text-sm font-semibold">Guests</span>
-                          <select
-                            name="guests"
-                            value={bookingData.guests}
-                            onChange={handleInputChange}
-                            className="text-sm mt-1 outline-none bg-card"
+                          <Label
+                            htmlFor="room-guests"
+                            className="text-sm font-semibold"
                           >
-                            {[1, 2, 3, 4].map((num) => (
-                              <option key={num} value={num}>
-                                {num} {num === 1 ? "Guest" : "Guests"}
-                              </option>
-                            ))}
-                          </select>
+                            Guests
+                          </Label>
+                          <Select
+                            value={String(bookingData.guests)}
+                            onValueChange={(value) =>
+                              setBookingData((prev) => ({
+                                ...prev,
+                                guests: Number(value),
+                              }))
+                            }
+                          >
+                            <SelectTrigger
+                              id="room-guests"
+                              aria-label="Number of guests"
+                              className="mt-1"
+                            >
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {[1, 2, 3, 4].map((num) => (
+                                <SelectItem key={num} value={String(num)}>
+                                  {num} {num === 1 ? "Guest" : "Guests"}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
                         </div>
                       </div>
                     </div>
@@ -192,7 +259,7 @@ export default function RoomDetail() {
                             ₭ {formatPrice(room.price)} x{" "}
                             {calculateNights(
                               bookingData.checkIn,
-                              bookingData.checkOut
+                              bookingData.checkOut,
                             )}{" "}
                             nights
                           </span>
@@ -202,8 +269,8 @@ export default function RoomDetail() {
                               room.price *
                                 calculateNights(
                                   bookingData.checkIn,
-                                  bookingData.checkOut
-                                )
+                                  bookingData.checkOut,
+                                ),
                             )}
                           </span>
                         </div>
@@ -216,10 +283,10 @@ export default function RoomDetail() {
                                 room.price *
                                   calculateNights(
                                     bookingData.checkIn,
-                                    bookingData.checkOut
+                                    bookingData.checkOut,
                                   ) *
-                                  0.1
-                              )
+                                  0.1,
+                              ),
                             )}
                           </span>
                         </div>
@@ -232,10 +299,10 @@ export default function RoomDetail() {
                                 room.price *
                                   calculateNights(
                                     bookingData.checkIn,
-                                    bookingData.checkOut
+                                    bookingData.checkOut,
                                   ) *
-                                  1.1
-                              )
+                                  1.1,
+                              ),
                             )}
                           </span>
                         </div>
@@ -243,20 +310,18 @@ export default function RoomDetail() {
                     )}
                   </div>
                   <div className="flex justify-center gap-4">
-                    <Link
-                      href="/"
-                      className="my-3 ml-5 bg-card border-2 border-solid border-primary rounded-md px-4 py-3 text-foreground transition-all duration-300 hover:text-white hover:bg-primary/90 hover:border-primary"
-                    >
-                      Back
-                    </Link>
-                    <button
+                    <Button asChild variant="outline" className="my-3 ml-5">
+                      <Link href="/">Back</Link>
+                    </Button>
+                    <Button
+                      ref={bookButtonRef}
                       onClick={handleBookNow}
                       className="my-3 mr-5 bg-primary border-2 border-solid border-primary rounded-md px-4 py-3 text-white transition-all duration-300 hover:bg-primary/90 hover:border-primary"
                     >
                       Book now
-                    </button>
+                    </Button>
                   </div>
-                </div>
+                </Card>
               </div>
             </div>
           </div>

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
+import { Button } from "@/components/ui/button";
 import { FaArrowUp } from "react-icons/fa6";
 
 gsap.registerPlugin(ScrollToPlugin);
@@ -43,7 +44,10 @@ export default function ScrollProgress() {
 
   return (
     <>
-      <div
+      <Button
+        variant="outline"
+        size="icon"
+        aria-label="Back to top"
         className={`cursor-pointer fixed bottom-8 right-8 h-12 w-12 flex items-center justify-center bg-card rounded-full shadow-lg transition-all duration-200 ${
           scrolling
             ? "opacity-100 visible translate-y-0"
@@ -60,7 +64,7 @@ export default function ScrollProgress() {
             className="stroke-primary stroke-[4] fill-none"
           />
         </svg>
-      </div>
+      </Button>
     </>
   );
 }

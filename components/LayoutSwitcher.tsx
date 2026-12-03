@@ -1,26 +1,31 @@
 "use client";
-import { CgLayoutGridSmall, CgLayoutList } from "react-icons/cg";
 
-const LayoutSwitcher = ({
+import { Grid2X2, List } from "lucide-react";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+
+export default function LayoutSwitcher({
+  layout,
   setLayout,
 }: {
+  layout: string;
   setLayout: (layout: string) => void;
-}) => {
+}) {
   return (
-    <div className="flex gap-3">
-      {/* ปุ่ม Grid Layout */}
-      <CgLayoutGridSmall
-        onClick={() => setLayout("grid")}
-        className="text-4xl cursor-pointer hover:text-primary transition-colors"
-      />
-
-      {/* ปุ่ม List Layout */}
-      <CgLayoutList
-        onClick={() => setLayout("list")}
-        className="text-4xl cursor-pointer hover:text-primary transition-colors"
-      />
-    </div>
+    <ToggleGroup
+      type="single"
+      variant="outline"
+      value={layout}
+      onValueChange={(value) => {
+        if (value) setLayout(value);
+      }}
+      aria-label="Room layout"
+    >
+      <ToggleGroupItem value="grid" aria-label="Grid view">
+        <Grid2X2 className="h-4 w-4" />
+      </ToggleGroupItem>
+      <ToggleGroupItem value="list" aria-label="List view">
+        <List className="h-4 w-4" />
+      </ToggleGroupItem>
+    </ToggleGroup>
   );
-};
-
-export default LayoutSwitcher;
+}

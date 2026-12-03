@@ -1,81 +1,83 @@
 "use client";
 
-import React, { useState } from "react";
-import { MdOutlineAddLocationAlt } from "react-icons/md";
-import Image from "next/image";
-import { assets } from "@/public/Assets/assets";
+import { useState } from "react";
+import { MapPin, Check } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import {
+  Command,
+  CommandInput,
+  CommandList,
+  CommandEmpty,
+  CommandGroup,
+  CommandItem,
+} from "@/components/ui/command";
 
-const Location = () => {
-  const [isSearchLocation, setIsSearchLocation] = useState(false);
+const destinations = [
+  { city: "New York", country: "USA" },
+  { city: "Vang Vieng", country: "Laos" },
+  { city: "New Delhi", country: "India" },
+  { city: "Luang Prabang", country: "Laos" },
+];
 
-  const toggleSearchLocation = () => {
-    setIsSearchLocation(!isSearchLocation);
-  };
-
+export default function Location() {
+  const [open, setOpen] = useState(false);
+  const [location, setLocation] = useState("");
   return (
-    <div
-      className="relative w-1/3 px-6 py-3 rounded-l-full cursor-pointer hover:bg-secondary group "
-      onClick={toggleSearchLocation}
-    >
-      <div className="flex items-center">
-        <MdOutlineAddLocationAlt className="text-xl mx-1" />
-        <p className="text-foreground font-bold">Location</p>
-      </div>
-      <input
-        type="text"
-        placeholder="Where are you going?"
-        className="ml-2 bg-transparent border-none focus:outline-none text-sm w-full mt-1"
-      />
-      {isSearchLocation && (
-        <div className="absolute left-0  mt-7 w-[18rem] px-5 py-3 bg-card border border-border rounded-lg shadow-lg">
-          <p className="flex justify-start text-sm font-semibold">
-            Your Nearest location
-          </p>
-          <ul className="py-2">
-            <li className="flex justify-start px-4 py-2 hover:bg-secondary cursor-pointer font-semibold text-foreground  border-b border-border">
-              <div className="inline-flex items-center">
-                <Image
-                  src={assets.pin}
-                  alt=""
-                  className="w-5 h-5.5 rounded-full mr-2"
-                />
-                <div>
-                  <h4 className="text-[15px]">NewYork</h4>
-                  <p className="text-[10px]">USA</p>
-                </div>
-              </div>
-            </li>
-            <li className="flex justify-start px-4 py-2 hover:bg-secondary cursor-pointer font-semibold text-foreground border-b border-border">
-              <div className="inline-flex items-center">
-                <Image
-                  src={assets.pin}
-                  alt=""
-                  className="w-5 h-5.5 rounded-full mr-2"
-                />
-                <div>
-                  <h4 className="text-[15px]">VangVieng</h4>
-                  <p className="text-[10px]">Laos</p>
-                </div>
-              </div>
-            </li>
-            <li className="flex justify-start px-4 py-2 hover:bg-secondary cursor-pointer font-semibold text-foreground border-b border-border">
-              <div className="inline-flex items-center">
-                <Image
-                  src={assets.pin}
-                  alt=""
-                  className="w-5 h-5.5 rounded-full mr-2"
-                />
-                <div>
-                  <h4 className="text-[15px]">NewDeli</h4>
-                  <p className="text-[10px]">India</p>
-                </div>
-              </div>
-            </li>
-          </ul>
-        </div>
-      )}
-    </div>
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button
+          variant="ghost"
+          role="combobox"
+          aria-label="Choose destination"
+          aria-expanded={open}
+          className="search-field"
+        >
+          <span className="flex items-center gap-2 font-semibold">
+            <MapPin className="h-4 w-4 text-primary" />
+            Location
+          </span>
+          <span className="block w-full truncate font-normal text-muted-foreground">
+            {location || "Where are you going?"}
+          </span>
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent
+        align="start"
+        className="w-[min(20rem,calc(100vw-2.5rem))] p-0"
+      >
+        <Command>
+          <CommandInput placeholder="Search destinations…" />
+          <CommandList>
+            <CommandEmpty>No destination found.</CommandEmpty>
+            <CommandGroup heading="Destinations">
+              {destinations.map(({ city, country }) => (
+                <CommandItem
+                  key={city}
+                  value={`${city} ${country}`}
+                  onSelect={() => {
+                    setLocation(city);
+                    setOpen(false);
+                  }}
+                >
+                  <MapPin className="mr-2 h-4 w-4 text-primary" />
+                  <span className="flex-1">
+                    {city}
+                    <span className="ml-2 text-muted-foreground">
+                      {country}
+                    </span>
+                  </span>
+                  {location === city && <Check className="h-4 w-4" />}
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          </CommandList>
+        </Command>
+      </PopoverContent>
+    </Popover>
   );
-};
-
-export default Location;
+}

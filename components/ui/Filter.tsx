@@ -4,14 +4,14 @@ import Image from "next/image";
 import React from "react";
 import { FaBed } from "react-icons/fa";
 
-import { Card, CardContent } from "@/app/shadcn/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from "@/app/shadcn/components/ui/carousel";
+} from "@/components/ui/carousel";
 
 const Filter = () => {
   return (
@@ -22,7 +22,10 @@ const Filter = () => {
         <Carousel className="w-full max-w-full group relative">
           <CarouselContent className="-ml-1">
             {provinces.map((province) => (
-              <CarouselItem key={province.id} className="pl-1 basis-[180px] sm:basis-[216px]">
+              <CarouselItem
+                key={province.id}
+                className="pl-1 basis-[180px] sm:basis-[216px]"
+              >
                 <Card className="rounded-xl bg-transparent shadow-none border-none">
                   <CardContent className="flex flex-col items-center justify-center p-4 cursor-pointer">
                     <div className="relative w-full aspect-square space-y-2">
@@ -56,8 +59,8 @@ const Filter = () => {
 
           {/* Smooth fade-in effect for navigation buttons */}
           <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            <CarouselPrevious className="absolute -left-6 top-[7.5rem] p-6" />
-            <CarouselNext className="absolute -right-6 top-[7.5rem] p-6" />
+            <CarouselPrevious className="absolute -left-3 sm:-left-6 top-[7.5rem] p-6" />
+            <CarouselNext className="absolute -right-3 sm:-right-6 top-[7.5rem] p-6" />
           </div>
         </Carousel>
       </div>
