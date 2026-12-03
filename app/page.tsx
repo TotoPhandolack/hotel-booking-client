@@ -1,19 +1,18 @@
-"use client"
-import Home from "./(main)/pages/home/Home";
-import Navbar from "./components/Navbar";
-import { usePathname } from "next/navigation";
+import React from "react";
+import Header from "@/app/layout/Header";
+import Cards from "@/components/ui/Cards";
+import Filter from "@/components/ui/Filter";
+import Footer from "@/app/layout/Footer";
+
 const page = () => {
-
-  const isOwnerPath = usePathname().includes("owner");
-
   return (
     <div>
-      {!isOwnerPath && <Navbar />}
-      <div className="min-h-[70vh]">
-        <Home/>
-      </div>
+      <Header />
+      <Filter />
+      <Cards />
+      <Footer />
     </div>
-  )
-}
+  );
+};
 
-export default page
+export default page;
